@@ -1,0 +1,182 @@
+spring:
+  application:
+    name: getawayspring
+
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+
+            
+            # 1. Usuarios y Roles
+            
+            - id: ms-usuarios
+              uri: http://localhost:8081
+              predicates:
+                - Path=/api/v1/usuarios/**
+
+            - id: ms-roles
+              uri: http://localhost:8081
+              predicates:
+                - Path=/api/v1/roles/**
+
+           
+            # 2. Catalogo
+            
+            - id: ms-catalogo-libros
+              uri: http://localhost:8095
+              predicates:
+                - Path=/api/v1/catalogo/libros/**
+
+            - id: ms-catalogo-articulos
+              uri: http://localhost:8095
+              predicates:
+                - Path=/api/v1/catalogo/articulos/**
+
+            
+            # 3. Inventario
+            
+            - id: ms-inventario-libros
+              uri: http://localhost:8083
+              predicates:
+                - Path=/api/v1/libros/**
+
+            - id: ms-inventario-articulos
+              uri: http://localhost:8083
+              predicates:
+                - Path=/api/v1/articulos/**
+
+            - id: ms-stock-libros
+              uri: http://localhost:8083
+              predicates:
+                - Path=/api/v1/stock-libros/**
+
+            - id: ms-stock-articulos
+              uri: http://localhost:8083
+              predicates:
+                - Path=/api/v1/stock-articulos/**
+
+            
+            # 4. Ingresos
+            
+            - id: ms-ingresos
+              uri: http://localhost:8084
+              predicates:
+                - Path=/api/v1/ingresos/**
+
+            
+            # 5. Ventas
+            
+            - id: ms-ventas
+              uri: http://localhost:8085
+              predicates:
+                - Path=/api/v1/ventas/**
+
+          
+           
+            # 7. Pedidos
+            
+            - id: ms-pedidos
+              uri: http://localhost:8087
+              predicates:
+                - Path=/api/v1/pedidos/**
+
+            
+            # 8. Facturacion
+            
+            - id: ms-facturacion
+              uri: http://localhost:8088
+              predicates:
+                - Path=/api/v1/facturacion/**
+
+            - id: ms-facturacion-facturas
+              uri: http://localhost:8088
+              predicates:
+                - Path=/api/v1/facturacion/facturas/**
+
+            - id: ms-facturacion-boletas
+              uri: http://localhost:8088
+              predicates:
+                - Path=/api/v1/facturacion/boletas/**
+
+            - id: ms-facturacion-todo
+              uri: http://localhost:8088
+              predicates:
+                - Path=/api/v1/facturacion/todo/**
+
+            
+            # 9. Transferencias
+            
+            - id: ms-transferencias
+              uri: http://localhost:8089
+              predicates:
+                - Path=/api/v1/transferencias/**
+
+            
+            # 10. Proveedores
+            
+            - id: ms-proveedores
+              uri: http://localhost:8090
+              predicates:
+                - Path=/api/v1/proveedores/**
+
+            
+            # 11. Reportes
+            
+            - id: ms-reportes
+              uri: http://localhost:8091
+              predicates:
+                - Path=/api/v1/reportes/**
+
+            - id: ms-reportes-ventas-categoria
+              uri: http://localhost:8091
+              predicates:
+                - Path=/api/v1/reportes/ventas/categoria/**
+
+            - id: ms-reportes-ventas-autor
+              uri: http://localhost:8091
+              predicates:
+                - Path=/api/v1/reportes/ventas/autor/**
+
+            - id: ms-reportes-ventas-sucursal
+              uri: http://localhost:8091
+              predicates:
+                - Path=/api/v1/reportes/ventas/sucursal/**
+
+            
+            # 12. Atencion al Cliente
+            
+            - id: ms-incidencias
+              uri: http://localhost:8092
+              predicates:
+                - Path=/api/v1/incidencias/**
+
+           
+            # 13. Sucursales
+            
+            - id: ms-sucursales
+              uri: http://localhost:8093
+              predicates:
+                - Path=/api/v1/sucursales/**
+
+            
+            # 14. Administracion / Monitoreo
+            
+            - id: ms-monitoreo
+              uri: http://localhost:8094
+              predicates:
+                - Path=/api/v1/monitoreo/**
+
+            - id: ms-respaldo
+              uri: http://localhost:8094
+              predicates:
+                - Path=/api/v1/monitoreo/respaldo/**
+
+            - id: ms-respaldos
+              uri: http://localhost:8094
+              predicates:
+                - Path=/api/v1/monitoreo/respaldos/**
+
+server:
+  port: 8096
